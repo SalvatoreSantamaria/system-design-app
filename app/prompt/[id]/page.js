@@ -7,6 +7,10 @@ export default async function PromptPracticePage({ params }) {
   const { id } = await params
   const supabase = await createClient()
 
+  if (!supabase) {
+    notFound()
+  }
+
   const {
     data: { user }
   } = await supabase.auth.getUser()

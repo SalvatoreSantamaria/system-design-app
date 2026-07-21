@@ -3,14 +3,19 @@ import { createClient } from '@/lib/supabase/server'
 
 export default async function Home() {
   const supabase = await createClient()
-  const {
-    data: { user }
-  } = await supabase.auth.getUser()
+  let user = null
+
+  if (supabase) {
+    const {
+      data: { user: authUser }
+    } = await supabase.auth.getUser()
+    user = authUser
+  }
 
   let completedCount = 0
   let inProgressCount = 0
 
-  if (user) {
+  if (user && supabase) {
     const { data: sessions } = await supabase
       .from('sessions')
       .select('status')

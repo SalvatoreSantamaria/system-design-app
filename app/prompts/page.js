@@ -5,6 +5,20 @@ import Header from '@/components/Header'
 
 export default async function PromptsPage() {
   const supabase = await createClient()
+
+  if (!supabase) {
+    return (
+      <>
+        <Header />
+        <div className="container mx-auto p-6">
+          <p className="rounded-lg bg-amber-50 p-4 text-sm text-amber-900">
+            Supabase is not configured. Add environment variables in Vercel and redeploy.
+          </p>
+        </div>
+      </>
+    )
+  }
+
   const { data: prompts, error } = await supabase
     .from('prompts')
     .select('id, title, description, category, difficulty, tags')
